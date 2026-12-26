@@ -1,0 +1,23 @@
+{
+  "name": "crossing-log",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "footage": "node scripts/footage.mjs",
+    "cf:dev": "wrangler dev --local --ip 127.0.0.1 --port 8793",
+    "cf:check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "6.0.0",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@napi-rs/canvas": "1.2.1",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "wrangler": "4.177.0"
+  }
+}

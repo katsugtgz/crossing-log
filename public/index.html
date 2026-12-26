@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Crossing Log</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><img src="./mark.svg" alt="" width="32" height="32" />Crossing Log</div>
+        <nav>
+          <button id="help"><i data-icon="info"></i><span data-t="how"></span></button>
+          <div class="languages">
+            <button id="en" lang="en">EN</button><button id="id" lang="id">ID</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1 data-t="title"></h1>
+        <div id="scenes" class="switch"></div>
+      </div>
+      <div class="dashboard">
+        <section class="viewer panel">
+          <div class="screen">
+            <video muted playsinline preload="auto" aria-hidden="true"></video>
+            <canvas id="overlay" width="1280" height="720" aria-hidden="true"></canvas>
+            <div class="hud">
+              <span><b></b>CAM 01</span><span data-t="synthetic"></span>
+            </div>
+            <div id="notification" role="status" hidden></div>
+            <div id="loading" role="status"></div>
+          </div>
+          <div class="controls">
+            <div class="scrub">
+              <div id="rail"><div id="played"></div></div>
+              <div id="ticks"></div>
+              <input id="seek" type="range" step="1" min="0" max="575" value="0" />
+            </div>
+            <div class="tools">
+              <button id="play" class="primary" disabled></button>
+              <button id="restart" data-icon="restart" disabled></button>
+              <span class="time"><span id="now">00:00</span> / <span id="end">00:24</span></span>
+              <span class="flex"></span>
+              <select id="speed">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+              <button id="boxes" aria-pressed="true" data-icon="box"></button>
+              <button id="expand" data-icon="expand"></button>
+            </div>
+          </div>
+        </section>
+        <aside class="panel">
+          <div class="head">
+            <h2 data-t="compare"></h2>
+            <button id="about" data-icon="info"></button>
+          </div>
+          <p class="sub" id="scope"></p>
+          <div id="metrics"></div>
+          <div id="insight">
+            <i data-icon="pulse"></i>
+            <div>
+              <b id="finding"></b>
+              <p id="explain"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section class="panel log">
+        <div class="loghead">
+          <h2 data-t="log"></h2>
+          <span id="total"></span>
+          <div class="logtools">
+            <button id="alerts" aria-pressed="false"></button>
+            <button id="filter" aria-pressed="false">
+              <i data-icon="filter"></i><span data-t="only"></span>
+            </button>
+          </div>
+        </div>
+        <div id="held" hidden></div>
+        <div class="row labels">
+          <span data-t="time"></span><span data-t="parcel"></span><span data-t="line"></span
+          ><span data-t="track"></span><span data-t="result"></span><span></span>
+        </div>
+        <div id="events"></div>
+      </section>
+      <footer><span data-t="footer"></span><span id="engine"></span></footer>
+    </main>
+    <dialog>
+      <div class="head">
+        <h2 data-t="how"></h2>
+        <button id="close" data-icon="close"></button>
+      </div>
+      <div id="guide"></div>
+    </dialog>
+    <noscript>JavaScript is required to analyze this video.</noscript>
+  </body>
+</html>
